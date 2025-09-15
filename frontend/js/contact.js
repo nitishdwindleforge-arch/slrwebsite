@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             try {
-                const response = await fetch('https://slrproject.netlify.app/api/leads', {
+                const response = await fetch('https://slrcapital.in/api/leads', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

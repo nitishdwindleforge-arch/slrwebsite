@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const deleteAllButton = document.getElementById('deleteAllButton');
 
     const fetchAndDisplayLeads = async () => {
-        let url = 'https://slrproject.netlify.app/api/leads';
+        let url = 'https://slrcapital.in/api/leads';
         const startDate = startDateInput.value;
         const endDate = endDateInput.value;
         if (startDate && endDate) {
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target && e.target.classList.contains('delete-btn')) {
             const leadId = e.target.getAttribute('data-id');
             if (confirm(`Are you sure you want to delete lead #${leadId}?`)) {
-                await fetch(`https://slrproject.netlify.app/api/leads/${leadId}`, {
+                await fetch(`https://slrcapital.in/api/leads/${leadId}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     deleteAllButton.addEventListener('click', async () => {
         if (confirm('ARE YOU SURE you want to delete ALL leads? This cannot be undone.')) {
-            await fetch('https://slrproject.netlify.app/api/leads', {
+            await fetch('https://slrcapital.in/api/leads', {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Replace the old exportButton listener with this one
 exportButton.addEventListener('click', async () => {
     try {
-        const response = await fetch('https://slrproject.netlify.app/api/leads/export', {
+        const response = await fetch('https://slrcapital.in/api/leads/export', {
             headers: {
                 // This is the crucial part: sending the token
                 'Authorization': `Bearer ${token}`
